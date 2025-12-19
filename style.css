@@ -3,8 +3,8 @@
     --primary-purple: #7a5cfa;
     --light-purple: #f3f0ff;
     --primary-pink: #ea869e;
-    --accent-yellow: #fdd835; /* Kropki */
-    --accent-blue: #4fc3f7;   /* Elementy ozdobne */
+    --accent-yellow: #fdd835; 
+    --accent-blue: #4fc3f7;   
     --text-dark: #2d2d2d;
     --text-grey: #666666;
     --white: #ffffff;
@@ -40,7 +40,7 @@ ul {
     justify-content: space-between;
     align-items: center;
     padding: 1.5rem 5%;
-    background: transparent; /* Na początku przezroczysta */
+    background: transparent;
     position: absolute;
     width: 100%;
     z-index: 100;
@@ -56,7 +56,7 @@ ul {
 }
 
 .logo i {
-    color: var(--primary-pink); /* Kolor logo z grafiki */
+    color: var(--primary-pink);
 }
 
 .nav-links {
@@ -110,7 +110,7 @@ ul {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 80px 5% 0 5%; /* Padding top na nav */
+    padding: 80px 5% 0 5%;
     position: relative;
     overflow: hidden;
 }
@@ -129,10 +129,10 @@ ul {
 }
 
 .hero-content h1 span {
-    color: var(--text-dark); /* Ewentualnie fiolet */
+    color: var(--text-dark);
 }
 
-/* Dekoracyjne kropki pod tytułem */
+/* Dekoracyjne kropki */
 .dots-decoration {
     display: flex;
     gap: 8px;
@@ -173,7 +173,7 @@ ul {
     box-shadow: 0 8px 20px rgba(122, 92, 250, 0.4);
 }
 
-/* Hero Features (01, 02, 03) */
+/* Hero Features */
 .hero-features {
     display: flex;
     gap: 2rem;
@@ -210,7 +210,7 @@ ul {
     margin-bottom: 0;
 }
 
-/* Hero Image Right Side */
+/* Hero Image */
 .hero-image-container {
     flex: 1;
     position: relative;
@@ -220,7 +220,6 @@ ul {
     height: 100%;
 }
 
-/* To różowe koło w tle */
 .blob-background {
     position: absolute;
     width: 500px;
@@ -229,23 +228,20 @@ ul {
     border-radius: 50%;
     opacity: 0.8;
     z-index: 1;
-    /* Dodajemy kolejny "pierścień" cieniem */
     box-shadow: 0 0 0 40px rgba(234, 134, 158, 0.2); 
 }
 
 .hero-img {
-    width: 400px; /* Dopasowanie */
+    width: 400px;
     height: 500px;
     object-fit: cover;
     z-index: 2;
     position: relative;
-    border-radius: 0 0 200px 200px; /* Zaokrąglenie dołu, góra prosta lub wycięta */
-    /* Symulacja wycięcia postaci jak na grafice */
+    border-radius: 0 0 200px 200px;
     mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
     -webkit-mask-image: linear-gradient(to bottom, black 90%, transparent 100%);
 }
 
-/* Pływające ikonki */
 .floating-icon {
     position: absolute;
     background: white;
@@ -425,52 +421,621 @@ footer {
     to { opacity: 1; transform: translateX(0); }
 }
 
-/* --- Responsywność --- */
+/* --- Style dla Podstron --- */
+.subpage-hero {
+    height: 40vh;
+    background: var(--gradient-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 80px;
+}
+
+.subpage-hero h1 {
+    font-size: 3rem;
+    color: var(--text-dark);
+}
+
+/* Filtry i Galeria */
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 10px 25px;
+    border: 2px solid var(--primary-purple);
+    border-radius: 25px;
+    background: transparent;
+    color: var(--primary-purple);
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background: var(--primary-purple);
+    color: white;
+}
+
+/* === NAPRAWA GRAFIK W KARTACH === */
+.dog-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.dog-card-img {
+    width: 100%;
+    height: 250px; /* Kluczowe: Stała wysokość */
+    object-fit: cover; /* Kluczowe: Przycinanie zdjęcia */
+    border-radius: 15px;
+    margin-bottom: 1rem;
+}
+
+.dog-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--primary-pink);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    z-index: 2;
+}
+
+/* === MODAL STYLES (Naprawa Modala) === */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none; /* Modal przepuszcza kliki, gdy ukryty */
+    transition: all 0.3s ease;
+    padding: 15px;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all; /* Modal blokuje tło, gdy aktywny */
+}
+
+.modal-container {
+    background: var(--white);
+    border-radius: 30px;
+    max-width: 900px;
+    width: 100%;
+    max-height: 90vh;
+    position: relative;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    transform: scale(0.9);
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.active .modal-container {
+    transform: scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    z-index: 10;
+    background: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+}
+
+#modalImg {
+    width: 45%;
+    height: auto;
+    min-height: 400px;
+    object-fit: cover;
+}
+
+.modal-text-side {
+    padding: 3rem;
+    width: 55%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.modal-text-side h3 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.modal-info {
+    display: block;
+    color: var(--primary-purple);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.modal-desc {
+    line-height: 1.8;
+    color: var(--text-grey);
+    margin-bottom: 2rem;
+}
+
+/* Formularze i Inne */
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-color: var(--primary-purple);
+    outline: none;
+}
+
+/* --- RESPONSYWNOŚĆ --- */
+
+@media (max-width: 1024px) {
+    .hero-content h1 { font-size: 2.8rem; }
+    .hero-img { width: 320px; height: 400px; }
+    .blob-background { width: 400px; height: 400px; }
+}
+
 @media (max-width: 900px) {
     .hero-section {
         flex-direction: column;
         padding-top: 120px;
         text-align: center;
     }
-
-    .hero-content {
-        margin-bottom: 3rem;
-    }
-    
-    .dots-decoration {
-        justify-content: center;
-    }
-
-    .hero-features {
-        flex-direction: column;
-        gap: 1rem;
-    }
-    
-    .about-preview .container {
-        flex-direction: column;
-    }
-
-    .navbar {
-        background: white; /* Żeby na mobile było czytelnie */
-    }
-
+    .hero-content { margin-bottom: 3rem; }
+    .dots-decoration { justify-content: center; }
+    .hero-features { flex-direction: column; gap: 1rem; }
+    .about-preview .container { flex-direction: column; }
+    .navbar { background: white; }
     .nav-links {
-        display: none; /* Tu przydałby się JS do hamburgera */
+        display: none;
         position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
+        top: 100%; left: 0; width: 100%;
         background: white;
         flex-direction: column;
         padding: 2rem;
         box-shadow: 0 5px 10px rgba(0,0,0,0.1);
     }
-    
-    .nav-links.active {
-        display: flex;
-    }
+    .nav-links.active { display: flex; }
+    .hamburger { display: block; }
+}
 
-    .hamburger {
-        display: block;
-    }
+@media (max-width: 768px) {
+    .contact-container { grid-template-columns: 1fr; }
+    
+    /* Responsywność Modala */
+    .modal-content { flex-direction: column; }
+    #modalImg { width: 100%; height: 250px; min-height: auto; }
+    .modal-text-side { width: 100%; padding: 2rem; }
+    .modal-text-side h3 { font-size: 1.8rem; }
+    .modal-container { max-height: 95vh; margin: 10px; width: 95%; }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 { font-size: 2rem; }
+    .hero-img { width: 280px; height: 350px; }
+    .blob-background { width: 300px; height: 300px; }
+    .floating-icon { display: none; }
+    .cards-grid { grid-template-columns: 1fr; }
+}
+
+:root {
+    --primary-purple: #7a5cfa;
+    --light-purple: #f3f0ff;
+    --primary-pink: #ea869e;
+    --accent-yellow: #fdd835;
+    --accent-blue: #4fc3f7;   
+    --text-dark: #2d2d2d;
+    --text-grey: #666666;
+    --white: #ffffff;
+    --gradient-bg: linear-gradient(135deg, #f3f0ff 0%, #eef2ff 100%);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; color: var(--text-dark); background-color: var(--white); overflow-x: hidden; line-height: 1.6; }
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+ul { list-style: none; }
+
+/* --- Nawigacja --- */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 5%; background: rgba(255, 255, 255, 0.95);
+    position: fixed; width: 100%; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.logo { font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.logo i { color: var(--primary-pink); }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a { font-weight: 500; color: var(--text-grey); }
+.nav-links a:hover, .nav-links a.active { color: var(--primary-purple); }
+.hamburger { display: none; font-size: 1.5rem; cursor: pointer; }
+
+/* --- Hero Section --- */
+.hero-section {
+    min-height: 100vh; background: var(--gradient-bg);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 100px 5% 50px 5%; position: relative; overflow: hidden;
+}
+.hero-content { flex: 1; max-width: 600px; z-index: 2; }
+.hero-content h1 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 1rem; }
+.dots-decoration { display: flex; gap: 8px; margin-bottom: 2rem; }
+.dots-decoration span { width: 10px; height: 10px; border-radius: 50%; }
+.dots-decoration span:nth-child(1) { background: var(--accent-yellow); }
+.dots-decoration span:nth-child(2) { background: var(--accent-blue); }
+.dots-decoration span:nth-child(3) { background: var(--primary-pink); }
+.dots-decoration span:nth-child(4) { background: var(--primary-purple); }
+
+.cta-button {
+    display: inline-block; padding: 15px 40px; background: var(--primary-purple);
+    color: white; border-radius: 30px; font-weight: 600;
+    box-shadow: 0 5px 15px rgba(122, 92, 250, 0.3); transition: 0.3s;
+}
+.cta-button:hover { transform: scale(1.05); box-shadow: 0 8px 20px rgba(122, 92, 250, 0.4); }
+
+.hero-image-container { flex: 1; position: relative; display: flex; justify-content: center; }
+.blob-background {
+    position: absolute; width: 500px; height: 500px; background: var(--primary-pink);
+    border-radius: 50%; opacity: 0.8; z-index: 1; box-shadow: 0 0 0 40px rgba(234, 134, 158, 0.1);
+}
+.hero-img { width: 400px; height: 500px; object-fit: cover; z-index: 2; border-radius: 0 0 200px 200px; }
+
+/* Pływające ikony */
+.floating-icon {
+    position: absolute; background: white; border-radius: 50%; width: 60px; height: 60px;
+    display: flex; justify-content: center; align-items: center; box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    z-index: 3; font-size: 1.5rem; animation: float 3s ease-in-out infinite;
+}
+.icon-1 { top: 20%; left: 10%; color: var(--accent-blue); }
+.icon-2 { bottom: 20%; right: 10%; color: var(--primary-pink); }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+/* --- Statystyki (Bajer 1) --- */
+.stats-section { padding: 50px 5%; background: white; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center; }
+.stat-item h2 { font-size: 3rem; color: var(--primary-purple); margin-bottom: 0.5rem; }
+.stat-item p { font-weight: 600; color: var(--text-grey); }
+
+/* --- Sekcje Ogólne --- */
+.section { padding: 80px 5%; }
+.container { max-width: 1200px; margin: 0 auto; }
+.bg-purple { background-color: var(--primary-purple); color: white; }
+.text-center { text-align: center; }
+
+/* --- Karty Psów (Naprawa Grafiki) --- */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem; }
+.dog-card { background: white; border-radius: 20px; overflow: hidden; transition: 0.3s; border: 1px solid #eee; position: relative;}
+.dog-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+.dog-card-img { width: 100%; height: 280px; object-fit: cover; }
+.dog-card-content { padding: 1.5rem; text-align: center; }
+.dog-badge { position: absolute; top: 15px; right: 15px; background: var(--primary-pink); color: white; padding: 5px 15px; border-radius: 15px; font-size: 0.8rem; font-weight: 600; z-index: 5; }
+
+/* --- Modal (Naprawa Modala) --- */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8);
+    display: flex; justify-content: center; align-items: center; z-index: 2000;
+    opacity: 0; pointer-events: none; transition: 0.3s;
+}
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+.modal-container {
+    background: white; width: 90%; max-width: 800px; border-radius: 30px;
+    overflow: hidden; position: relative; transform: scale(0.8); transition: 0.3s;
+}
+.modal-overlay.active .modal-container { transform: scale(1); }
+.modal-close { position: absolute; top: 20px; right: 20px; background: white; border: none; font-size: 1.5rem; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; z-index: 10; }
+.modal-content { display: grid; grid-template-columns: 1fr 1fr; }
+#modalImg { width: 100%; height: 100%; object-fit: cover; min-height: 400px; }
+.modal-text-side { padding: 2.5rem; }
+.modal-info { display: block; margin-bottom: 1rem; color: var(--primary-purple); font-weight: 600; }
+
+/* --- Opinie (Bajer 2) --- */
+.testimonial-card { background: var(--light-purple); padding: 2rem; border-radius: 20px; position: relative; }
+.testimonial-card i { font-size: 2rem; color: var(--primary-pink); opacity: 0.3; position: absolute; top: 1rem; right: 1rem; }
+
+/* --- Zespół (O nas) --- */
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3rem; }
+.team-member { text-align: center; }
+.team-member img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 5px solid var(--light-purple); margin-bottom: 1rem; }
+
+/* --- Footer --- */
+footer { padding: 4rem 5% 2rem 5%; background: #fdfdfd; border-top: 1px solid #eee; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; margin-bottom: 3rem; }
+.footer-col h3 { margin-bottom: 1.5rem; color: var(--primary-purple); }
+.social-links { display: flex; gap: 1rem; margin-top: 1rem; }
+.social-links a { width: 40px; height: 40px; background: var(--primary-pink); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+/* --- Animacje --- */
+.reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* --- Responsywność --- */
+@media (max-width: 900px) {
+    .navbar { padding: 1rem 5%; }
+    .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: white; flex-direction: column; padding: 2rem; text-align: center; }
+    .nav-links.active { display: flex; }
+    .hamburger { display: block; }
+    .hero-section { flex-direction: column; text-align: center; padding-top: 120px; }
+    .hero-content h1 { font-size: 2.5rem; }
+    .modal-content { grid-template-columns: 1fr; }
+    #modalImg { min-height: 250px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+/* --- Dodatkowe style dla O Nas --- */
+.bg-light { background-color: #f8faff; }
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.icon-features {
+    margin-top: 2rem;
+    display: grid;
+    gap: 1rem;
+}
+
+.i-feat {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 600;
+    color: var(--primary-purple);
+}
+
+.i-feat i { font-size: 1.5rem; }
+
+.image-collage {
+    position: relative;
+}
+
+.img-main {
+    width: 100%;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.floating-box {
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    background: var(--primary-pink);
+    color: white;
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(234, 134, 158, 0.4);
+}
+
+.floating-box .num { display: block; font-size: 2rem; font-weight: 700; }
+
+/* Timeline (Oś czasu) */
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 4rem auto;
+    padding-left: 50px;
+    border-left: 3px dashed var(--primary-purple);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+}
+
+.time-circle {
+    position: absolute;
+    left: -72px;
+    width: 44px;
+    height: 44px;
+    background: var(--primary-purple);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+    border: 4px solid white;
+}
+
+/* Zespół - Poprawa grafiki */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2.5rem;
+    margin-top: 3rem;
+}
+
+.team-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    transition: 0.3s;
+    border: 1px solid #f0f0f0;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+}
+
+.team-img-wrapper {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid var(--light-purple);
+}
+
+.team-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Naprawa nierównych zdjęć zespołu */
+}
+
+/* --- Style dla Wolontariatu --- */
+.steps-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.step {
+    text-align: center;
+    color: white;
+}
+
+.step-num {
+    width: 60px;
+    height: 60px;
+    background: var(--accent-yellow);
+    color: var(--text-dark);
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 0 0 10px rgba(253, 216, 53, 0.2);
+}
+
+.check-list {
+    margin-top: 2rem;
+    list-style: none;
+}
+
+.check-list li {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.check-list li i { color: var(--primary-pink); }
+
+/* Różne wysokości dla kart ról (jeśli chcesz uniknąć nierówności) */
+.role-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .floating-box { left: 20px; bottom: 20px; padding: 1rem; }
+}
+
+/* Style dla FAQ */
+.faq-container {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.faq-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    border-left: 5px solid var(--primary-purple);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+}
+
+.faq-item h4 {
+    color: var(--primary-purple);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.faq-item p {
+    color: var(--text-grey);
+    font-size: 0.95rem;
+}
+
+/* Formularz - poprawa wyglądu */
+.contact-form input, .contact-form textarea {
+    background-color: #fdfdfd;
+}
+
+.contact-form label {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+/* Responsywność dla Hero na podstronach */
+.subpage-hero {
+    position: relative;
+    padding: 120px 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.subpage-hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Przyciemnienie tła pod tekstem */
+}
+
+.subpage-hero .reveal {
+    position: relative;
+    z-index: 1;
 }
